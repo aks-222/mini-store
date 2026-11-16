@@ -1,7 +1,8 @@
-import { products } from "@/data/products";
 import Link from "next/link";
+import { products } from "@/data/products";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import AddToCartButton from "@/components/AddToCartButton";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -24,6 +25,7 @@ async function ProductDetails({
       <p>{product.category}</p>
       <p>{product.description}</p>
       <span>{product.price}</span>
+      <AddToCartButton product={product} />
     </>
   );
 }

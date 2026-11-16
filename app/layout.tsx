@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
+import Link from "next/link";
+import CartCount from "@/components/CartCount";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          <header className="flex justify-between p-4 border-b">
+            <Link href={"/products"}>المتجر</Link>
+            <CartCount />
+          </header>
+          {children}
+        </CartProvider>
       </body>
     </html>
   );
