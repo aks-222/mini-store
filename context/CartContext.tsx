@@ -7,6 +7,7 @@ import { Product } from "@/types/product";
 type CartContextType = {
   items: CartItem[];
   addItem: (product: Product) => void;
+  removeItem: (id: string) => void;
 };
 
 export const CartContext = createContext<CartContextType | null>(null);
@@ -20,6 +21,10 @@ export function useCart() {
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+
+  function removeItem(id: string) {
+    setItems(items.filter((item) => item.product.id !== id));
+  }
 
   function addItem(product: Product) {
     const existing = items.find((item) => item.product.id === product.id);
@@ -37,7 +42,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <CartContext.Provider value={{ items, addItem }}>
+    <CartContext.Provider value={{ items, addItem, removeItem }}>
       {children}
     </CartContext.Provider>
   );

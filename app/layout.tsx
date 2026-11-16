@@ -23,13 +23,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ar"
+      dir="rtl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
           <header className="flex justify-between p-4 border-b">
             <Link href={"/products"}>المتجر</Link>
+            <Link href={"/cart"}>cart</Link>
             <CartCount />
           </header>
           {children}
