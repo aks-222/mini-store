@@ -8,6 +8,7 @@ type CartContextType = {
   items: CartItem[];
   addItem: (product: Product) => void;
   removeItem: (id: string) => void;
+  increaseQty: (id: string) => void;
 };
 
 export const CartContext = createContext<CartContextType | null>(null);
@@ -26,6 +27,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems(items.filter((item) => item.product.id !== id));
   }
 
+  function increaseQty(id: string) {
+    setItems(
+      items.map((item) =>
+        item.product.id === id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item,
+      ),
+    );
+  }
+
   function addItem(product: Product) {
     const existing = items.find((item) => item.product.id === product.id);
     if (existing) {
@@ -42,7 +53,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem }}>
+    <CartContext.Provider value={{ items, addItem, removeItem, increaseQty }}>
       {children}
     </CartContext.Provider>
   );
