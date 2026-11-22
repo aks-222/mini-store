@@ -4,6 +4,7 @@ import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import Link from "next/link";
 import CartCount from "@/components/CartCount";
+import { WishListProvider } from "@/context/WishlistContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,12 +30,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
-          <header className="flex justify-between p-4 border-b">
-            <Link href={"/products"}>المتجر</Link>
-            <Link href={"/cart"}>cart</Link>
-            <CartCount />
-          </header>
-          {children}
+          <WishListProvider>
+            <header className="flex justify-between p-4 border-b">
+              <Link href={"/products"}>المتجر</Link>
+              <Link href={"/cart"}>cart</Link>
+              <CartCount />
+            </header>
+            {children}
+          </WishListProvider>
         </CartProvider>
       </body>
     </html>
