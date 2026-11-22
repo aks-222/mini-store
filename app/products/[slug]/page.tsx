@@ -3,6 +3,7 @@ import { products } from "@/data/products";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AddToCartButton from "@/components/AddToCartButton";
+import WishListButton from "@/components/WishListButton";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -26,6 +27,7 @@ async function ProductDetails({
       <p>{product.description}</p>
       <span>{product.price}</span>
       <AddToCartButton product={product} />
+      <WishListButton product={product} />
     </>
   );
 }
