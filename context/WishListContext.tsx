@@ -7,7 +7,7 @@ import { Product } from "@/types/product";
 type WishListContextType = {
   items: Product[];
   toggleItem: (product: Product) => void;
-  isInWishlist: (id: string) => boolean;
+  isInWishList: (id: string) => boolean;
 };
 
 export const WishListContext = createContext<WishListContextType | null>(null);
@@ -22,7 +22,7 @@ export function useWishList() {
 export function WishListProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Product[]>([]);
 
-  function isInWishlist(id: string) {
+  function isInWishList(id: string) {
     return items.some((item) => item.id === id);
   }
 
@@ -35,7 +35,7 @@ export function WishListProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <WishListContext.Provider value={{ items, isInWishlist, toggleItem }}>
+    <WishListContext.Provider value={{ items, isInWishList, toggleItem }}>
       {children}
     </WishListContext.Provider>
   );
