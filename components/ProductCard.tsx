@@ -1,4 +1,5 @@
 import { Product } from "@/types/product";
+import AddToCartIconButton from "./AddToCartIconButton";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
@@ -6,6 +7,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <p>{product.category}</p>
       <p>{product.name}</p>
       <span>{product.price}</span>
+      <AddToCartIconButton product={product} />
     </div>
   );
 }
