@@ -5,9 +5,5 @@ import { Product } from "@/types/product";
 
 export default function AddToCartButton({ product }: { product: Product }) {
   const { addItem } = useCart();
-  return (
-    <>
-      <button onClick={() => addItem(product)}>أضف للسلة</button>
-    </>
-  );
+  return <button onClick={() => addItem(product)}>أضف للسلة</button>;
 }

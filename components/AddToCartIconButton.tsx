@@ -12,7 +12,7 @@ export default function AddToCartIconButton({ product }: { product: Product }) {
         addItem(product);
       }}
     >
-      +
+      أضف
     </button>
   );
 }
