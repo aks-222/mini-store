@@ -4,7 +4,7 @@ import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import Link from "next/link";
 import CartCount from "@/components/CartCount";
-import { WishListProvider } from "@/context/WishlistContext";
+import { WishListProvider } from "@/context/WishListContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
