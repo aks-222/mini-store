@@ -35,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href={"/products"}>المتجر</Link>
               <Link href={"/cart"}>السلة</Link>
               <Link href="/wishlist">المفضلة</Link>
+              <Link href="/categories">الفئات</Link>
               <CartCount />
             </header>
             {children}
