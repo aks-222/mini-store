@@ -1,9 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function SearchForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -13,7 +14,7 @@ export default function SearchForm() {
   }
   return (
     <form onSubmit={handleSubmit}>
-      <input name="q" />
+      <input name="q" defaultValue={searchParams.get("q") ?? ""} />
       <button>بحث</button>
     </form>
   );
