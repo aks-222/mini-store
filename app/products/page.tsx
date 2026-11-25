@@ -11,6 +11,13 @@ async function ProductsList({
 }) {
   const { q } = await searchParams;
   const filtered = products.filter((p) => p.name.includes(q ?? ""));
+  if (filtered.length === 0)
+    return (
+      <>
+        <p>لا توجد منتجات باسم {q}</p>
+        <Link href="/products">رجوع للمنتجات</Link>
+      </>
+    );
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-4 p-4">
       {filtered.map((p) => (
