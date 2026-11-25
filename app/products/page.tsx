@@ -1,19 +1,39 @@
 import { products } from "@/data/products";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
+import { Suspense } from "react";
 
-export default function ProductsPage() {
+async function ProductsList({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q } = await searchParams;
+  const filtered = products.filter((p) => p.name.includes(q ?? ""));
   return (
     <>
-      <h1>المنتجات</h1>
-
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4 p-4">
-        {products.map((p) => (
+        {filtered.map((p) => (
           <Link key={p.id} href={`/products/${p.slug}`}>
             <ProductCard product={p} />
           </Link>
         ))}
       </div>
+    </>
+  );
+}
+
+export default function ProductPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  return (
+    <>
+      <h1>المنتجات</h1>
+      <Suspense fallback={<p>...</p>}>
+        <ProductsList searchParams={searchParams} />
+      </Suspense>
     </>
   );
 }
