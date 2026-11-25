@@ -2,6 +2,7 @@ import { products } from "@/data/products";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { Suspense } from "react";
+import SearchForm from "@/components/SearchForm";
 
 async function ProductsList({
   searchParams,
@@ -29,6 +30,9 @@ export default function ProductPage({
   return (
     <>
       <h1>المنتجات</h1>
+      <Suspense fallback={null}>
+        <SearchForm />
+      </Suspense>
       <Suspense fallback={<p>...</p>}>
         <ProductsList searchParams={searchParams} />
       </Suspense>
