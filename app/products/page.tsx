@@ -11,15 +11,13 @@ async function ProductsList({
   const { q } = await searchParams;
   const filtered = products.filter((p) => p.name.includes(q ?? ""));
   return (
-    <>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 p-4">
-        {filtered.map((p) => (
-          <Link key={p.id} href={`/products/${p.slug}`}>
-            <ProductCard product={p} />
-          </Link>
-        ))}
-      </div>
-    </>
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 p-4">
+      {filtered.map((p) => (
+        <Link key={p.id} href={`/products/${p.slug}`}>
+          <ProductCard product={p} />
+        </Link>
+      ))}
+    </div>
   );
 }
 
