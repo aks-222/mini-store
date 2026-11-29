@@ -32,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CartProvider>
           <WishListProvider>
             <header className="flex justify-between p-4 border-b">
+              <Link href="/dashboard">لوحة التحكم</Link>
               <Link href="/login">تسجيل الدخول</Link>
               <Link href="/register">انشئ حسابك</Link>
               <Link href={"/products"}>المتجر</Link>
