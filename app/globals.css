@@ -24,6 +24,23 @@
   --color-muted: var(--muted);
 }
 
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      45rem 30rem at 12% -8%,
+      rgba(20, 184, 166, 0.2),
+      transparent 65%
+    ),
+    radial-gradient(
+      40rem 28rem at 95% 0%,
+      rgba(94, 234, 212, 0.28),
+      transparent 65%
+    );
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #07120f;
@@ -46,21 +63,4 @@
         transparent 65%
       );
   }
-}
-
-body {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(
-      45rem 30rem at 12% -8%,
-      rgba(20, 184, 166, 0.2),
-      transparent 65%
-    ),
-    radial-gradient(
-      40rem 28rem at 95% 0%,
-      rgba(94, 234, 212, 0.28),
-      transparent 65%
-    );
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
