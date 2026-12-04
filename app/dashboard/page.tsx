@@ -2,13 +2,16 @@
 import { useWishList } from "@/context/WishListContext";
 import { useCart } from "@/context/CartContext";
 import { products } from "@/data/products";
+import { Card, CardContent } from "@/components/ui/card";
 
 export function StatCard({ title, value }: { title: string; value: number }) {
   return (
-    <div className="border rounded p-4">
-      <p>{title}</p>
-      <p>{value}</p>
-    </div>
+    <Card size="sm">
+      <CardContent className="flex flex-col gap-1">
+        <p className="text-sm text-muted-foreground">{title}</p>
+        <p className="text-2xl font-bold">{value}</p>
+      </CardContent>
+    </Card>
   );
 }
 
