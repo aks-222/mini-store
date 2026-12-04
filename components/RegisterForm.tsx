@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema, RegisterValues } from "@/lib/schemas/auth";
 import { useState } from "react";
+import { Input } from "./ui/input";
+import { Button } from "./ui/button";
 
 export default function RegisterForm() {
   const {
@@ -19,25 +21,41 @@ export default function RegisterForm() {
     setSent(true);
   }
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)}>
-      <input {...register("name")} placeholder="الاسم"></input>
-      {errors.name && <p>{errors.name.message}</p>}
-      <input type="email" placeholder="الإيميل" {...register("email")}></input>
-      {errors.email && <p>{errors.email.message}</p>}
-      <input
+    <form
+      className="flex flex-col gap-4 max-w-sm"
+      noValidate
+      onSubmit={handleSubmit(onSubmit)}
+    >
+      <Input {...register("name")} placeholder="الاسم" />
+      {errors.name && (
+        <p className="text-sm text-destructive">{errors.name.message}</p>
+      )}
+      <Input type="email" placeholder="الإيميل" {...register("email")} />
+      {errors.email && (
+        <p className="text-sm text-destructive">{errors.email.message}</p>
+      )}
+      <Input
         type="password"
         placeholder="كلمة المرور"
         {...register("password")}
-      ></input>
-      {errors.password && <p>{errors.password.message}</p>}
-      <input
+      />
+      {errors.password && (
+        <p className="text-sm text-destructive">{errors.password.message}</p>
+      )}
+      <Input
         type="password"
         placeholder="اكد الباسورد"
         {...register("confirmPassword")}
-      ></input>
-      {errors.confirmPassword && <p>{errors.confirmPassword.message}</p>}
-      <button>انشاء الحساب</button>
-      {sent && <p>تم انشاء الحساب(تجريبي)</p>}
+      />
+      {errors.confirmPassword && (
+        <p className="text-sm text-destructive">
+          {errors.confirmPassword.message}
+        </p>
+      )}
+      <Button type="submit">انشاء الحساب</Button>
+      {sent && (
+        <p className="text-sm text-muted-foreground">تم انشاء الحساب(تجريبي)</p>
+      )}
     </form>
   );
 }
