@@ -24,11 +24,13 @@ export default function DashboardPage() {
     0,
   );
   return (
-    <>
-      <StatCard title="أصناف السلة" value={cartItems.length} />
-      <StatCard title="عدد المفضلة" value={wishItems.length} />
-      <StatCard title="إجمالي السلة" value={total} />
-      <StatCard title="عدد المنتجات" value={products.length} />
+    <div className="p-4 space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard title="أصناف السلة" value={cartItems.length} />
+        <StatCard title="عدد المفضلة" value={wishItems.length} />
+        <StatCard title="إجمالي السلة" value={total} />
+        <StatCard title="عدد المنتجات" value={products.length} />
+      </div>
       {cartItems.length === 0 ? (
         <p>السلة فارغة</p>
       ) : (
@@ -51,6 +53,6 @@ export default function DashboardPage() {
           </tbody>
         </table>
       )}
-    </>
+    </div>
   );
 }
