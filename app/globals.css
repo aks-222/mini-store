@@ -3,26 +3,26 @@
 @import "shadcn/tailwind.css";
 
 :root {
-  --background: #eefaf6;
-  --foreground: #07261f;
+  --background: #f7fcfa;
+  --foreground: #04231d;
 
-  --card: rgba(255, 255, 255, 0.78);
-  --card-foreground: #07261f;
+  --card: rgba(255, 255, 255, 0.82);
+  --card-foreground: #04231d;
   --popover: #ffffff;
-  --popover-foreground: #07261f;
+  --popover-foreground: #04231d;
 
   --primary: #14b8a6;
   --primary-foreground: #04201b;
-  --secondary: #d9f5ee;
-  --secondary-foreground: #07261f;
-  --muted: #e2f5ef;
-  --muted-foreground: #3f6b60;
+  --secondary: #e3f7f1;
+  --secondary-foreground: #04231d;
+  --muted: #eaf6f2;
+  --muted-foreground: #48706a;
   --accent: #5eead4;
   --accent-foreground: #04201b;
 
   --destructive: #dc2626;
-  --border: rgba(20, 184, 166, 0.18);
-  --input: rgba(20, 184, 166, 0.28);
+  --border: rgba(4, 60, 48, 0.12);
+  --input: rgba(4, 60, 48, 0.18);
   --ring: #14b8a6;
 
   --radius: 0.625rem;
@@ -63,13 +63,18 @@ body {
   background-color: var(--background);
   background-image:
     radial-gradient(
-      45rem 30rem at 12% -8%,
-      rgba(20, 184, 166, 0.2),
-      transparent 65%
+      64rem 42rem at 88% -16%,
+      rgba(94, 234, 212, 0.32),
+      transparent 62%
     ),
     radial-gradient(
-      40rem 28rem at 95% 0%,
-      rgba(94, 234, 212, 0.28),
+      48rem 34rem at 8% -12%,
+      rgba(20, 184, 166, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 34rem at 50% 115%,
+      rgba(20, 184, 166, 0.07),
       transparent 65%
     );
 }
