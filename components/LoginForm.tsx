@@ -6,8 +6,10 @@ import { loginSchema, LoginValues } from "@/lib/schemas/auth";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginForm() {
+  const [showPass, setShowPass] = useState(false);
   const {
     register,
     handleSubmit,
@@ -30,11 +32,25 @@ export default function LoginForm() {
       {errors.email && (
         <p className="text-sm text-destructive">{errors.email.message}</p>
       )}
-      <Input
-        type="password"
-        placeholder="كلمة المرور"
-        {...register("password")}
-      />
+      <div className="relative">
+        <Input
+          className="pe-10"
+          type={showPass ? "text" : "password"}
+          placeholder="كلمة المرور"
+          {...register("password")}
+        />
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className="absolute end-2 top-1/2 -translate-y-1/2"
+          onClick={() => setShowPass((prev) => !prev)}
+          aria-label={!showPass ? "إظهار كلمة المرور" : "إخفاء كلمة المرور"}
+        >
+          {!showPass ? <Eye /> : <EyeOff />}
+        </Button>
+      </div>
+
       {errors.password && (
         <p className="text-sm text-destructive">{errors.password.message}</p>
       )}
