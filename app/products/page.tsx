@@ -19,7 +19,7 @@ async function ProductsList({
       </>
     );
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 p-4">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 ">
       {filtered.map((p) => (
         <Link key={p.id} href={`/products/${p.slug}`}>
           <ProductCard product={p} />
@@ -35,14 +35,14 @@ export default function ProductPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   return (
-    <>
-      <h1>المنتجات</h1>
+    <div className="mx-auto w-full max-w-6xl p-4">
+      <h1 className="text-2xl font-bold mb-4">المنتجات</h1>
       <Suspense fallback={null}>
         <SearchForm />
       </Suspense>
       <Suspense fallback={<p>...</p>}>
         <ProductsList searchParams={searchParams} />
       </Suspense>
-    </>
+    </div>
   );
 }
