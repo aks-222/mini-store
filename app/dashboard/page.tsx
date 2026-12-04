@@ -3,6 +3,8 @@ import { useWishList } from "@/context/WishListContext";
 import { useCart } from "@/context/CartContext";
 import { products } from "@/data/products";
 import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export function StatCard({ title, value }: { title: string; value: number }) {
   return (
@@ -32,22 +34,27 @@ export default function DashboardPage() {
         <StatCard title="عدد المنتجات" value={products.length} />
       </div>
       {cartItems.length === 0 ? (
-        <p>السلة فارغة</p>
+        <div className="rounded-xl border border-dashed p-6 text-center  flex flex-col items-center gap-2 text-muted-foreground">
+          <p className="text-sm text-muted-foreground">السلة فارغة</p>
+          <Link href="/products" className={buttonVariants({ size: "sm" })}>
+            تصفح المنتجات
+          </Link>
+        </div>
       ) : (
-        <table>
-          <thead>
+        <table className="w-full text-sm">
+          <thead className="border-b text-muted-foreground">
             <tr>
-              <th>الاسم</th>
-              <th>الكمية</th>
-              <th>السعر</th>
+              <th className="p-3 text-start font-medium">الاسم</th>
+              <th className="p-3 text-center font-medium">الكمية</th>
+              <th className="p-3 text-center font-medium">السعر</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y">
             {cartItems.map((item) => (
               <tr key={item.product.id}>
-                <td>{item.product.name}</td>
-                <td>{item.quantity}</td>
-                <td>{item.product.price}</td>
+                <td className="p-3 text-start">{item.product.name}</td>
+                <td className="p-3 text-center">{item.quantity}</td>
+                <td className="p-3 text-center">{item.product.price} ج.م</td>
               </tr>
             ))}
           </tbody>
