@@ -16,7 +16,10 @@ export default function CartCount() {
     >
       <ShoppingBag className="size-4" />
       {totalCount > 0 && (
-        <span className="absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-semibold text-background">
+        <span
+          key={totalCount}
+          className="absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-semibold text-background animate-in zoom-in-75 fade-in duration-200 motion-reduce:animate-none"
+        >
           {totalCount}
         </span>
       )}

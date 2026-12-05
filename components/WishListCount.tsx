@@ -15,7 +15,10 @@ export default function WishListCount() {
     >
       <Heart className="size-4" />
       {items.length > 0 && (
-        <span className="absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-semibold text-background">
+        <span
+          key={items.length}
+          className="absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-semibold text-background animate-in zoom-in-75 fade-in duration-200 motion-reduce:animate-none"
+        >
           {items.length}
         </span>
       )}
