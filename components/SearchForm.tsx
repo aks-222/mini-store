@@ -14,20 +14,20 @@ export default function SearchForm() {
     const q = formData.get("q");
     router.push(`/products?q=${encodeURIComponent(String(q))}`);
   }
+
   return (
     <form
       role="search"
-      className="flex items-center gap-2 mb-4 max-w-md"
+      className="flex w-full items-center gap-2 md:max-w-sm"
       onSubmit={handleSubmit}
     >
       <Input
+        aria-label="البحث عن منتج"
         placeholder="البحث عن منتج"
         name="q"
         defaultValue={searchParams.get("q") ?? ""}
       />
-      <Button type="submit" size="default">
-        بحث
-      </Button>
+      <Button type="submit">بحث</Button>
     </form>
   );
 }

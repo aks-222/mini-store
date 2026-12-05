@@ -24,7 +24,7 @@ export default function LoginForm() {
   }
   return (
     <form
-      className="flex flex-col gap-4 max-w-sm"
+      className="flex w-full flex-col gap-4"
       noValidate
       onSubmit={handleSubmit(onSubmit)}
     >

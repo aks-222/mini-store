@@ -6,15 +6,18 @@ import { Button } from "@/components/ui/button";
 
 export default function AddToCartIconButton({ product }: { product: Product }) {
   const { addItem } = useCart();
+
   return (
     <Button
+      variant="outline"
       size="sm"
+      className="w-full"
       onClick={(e) => {
         e.preventDefault();
         addItem(product);
       }}
     >
-      أضف
+      أضف للسلة
     </Button>
   );
 }

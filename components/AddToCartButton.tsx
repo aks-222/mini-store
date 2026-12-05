@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export default function AddToCartButton({ product }: { product: Product }) {
   const { addItem } = useCart();
   return (
-    <Button size="sm" onClick={() => addItem(product)}>
+    <Button size="lg" onClick={() => addItem(product)}>
       أضف للسلة
     </Button>
   );
