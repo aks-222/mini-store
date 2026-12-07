@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { products } from "@/data/products";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import AddToCartButton from "@/components/AddToCartButton";
 import WishListButton from "@/components/WishListButton";
+import ProductDetailSkeleton from "@/components/ProductDetailSkeleton";
 import { categoryLabel } from "@/lib/categories";
-
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
-}
+import { getProduct } from "@/lib/api/products";
+import Image from "next/image";
 
 export async function generateMetadata({
   params,
@@ -18,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  const product = await getProduct(slug);
   if (!product) return { title: "منتج غير موجود" };
   return { title: product.name, description: product.description };
 }
@@ -29,7 +27,7 @@ async function ProductDetails({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  const product = await getProduct(slug);
 
   if (!product) notFound();
 
@@ -45,15 +43,27 @@ async function ProductDetails({
 
       <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
         <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-linear-to-b from-secondary/70 to-muted"
-          />
-          <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex size-32 items-center justify-center rounded-full border border-foreground/10 text-5xl font-medium text-foreground/25">
-              {product.name.charAt(0)}
-            </span>
-          </span>
+          {product.image ? (
+            <Image
+              fill
+              priority
+              src={product.image}
+              alt={product.name}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          ) : (
+            <>
+              <span
+                aria-hidden
+                className="absolute inset-0 flex items-center justify-center"
+              >
+                <span className="flex size-32 items-center justify-center rounded-full border border-foreground/10 text-5xl font-medium text-foreground/25">
+                  {product.name.charAt(0)}
+                </span>
+              </span>
+            </>
+          )}
           <span className="absolute start-4 top-4 rounded-full bg-background/80 px-3 py-1 text-[10px] font-medium text-muted-foreground backdrop-blur">
             {categoryLabel(product.category)}
           </span>
@@ -101,7 +111,7 @@ export default function ProductPage({
 }) {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 md:py-14">
-      <Suspense fallback={<p className="text-sm text-muted-foreground">...</p>}>
+      <Suspense fallback={<ProductDetailSkeleton />}>
         <ProductDetails params={params} />
       </Suspense>
     </div>

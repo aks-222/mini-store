@@ -6,7 +6,13 @@ type ApiProduct = {
   price: number;
   description: string;
   category: string;
-  image: string;
+  thumbnail: string;
+  images: string[];
+};
+type Apicategory = {
+  name: string;
+  slug: string;
+  url: string;
 };
 
 function toProduct(api: ApiProduct): Product {
@@ -17,25 +23,26 @@ function toProduct(api: ApiProduct): Product {
     name: api.title,
     price: api.price,
     slug: api.id.toString(),
-    image: api.image,
+    image: api.images?.[0] ?? api.thumbnail,
   };
 }
 
 export async function getProducts(q?: string): Promise<Product[]> {
-  const res = await fetch("https://fakestoreapi.com/products");
+  const res = await fetch("https://dummyjson.com/products?limit=0");
   if (!res.ok) {
     throw new Error("failed to get products: getproducts");
   }
-  const data: ApiProduct[] = await res.json();
-  const all = data.map(toProduct);
+  const data: { products: ApiProduct[] } = await res.json();
+  const all = data.products.map(toProduct);
 
   if (!q) return all;
   const term = q.toLowerCase();
   return all.filter((p) => p.name.toLowerCase().includes(term));
 }
 
-export async function getProduct(id: string): Promise<Product> {
-  const res = await fetch(`https://fakestoreapi.com/products/${id}`);
+export async function getProduct(id: string): Promise<Product | null> {
+  const res = await fetch(`https://dummyjson.com/products/${id}`);
+  if (res.status === 404) return null;
   if (!res.ok) {
     throw new Error("failed to get products: getProduct");
   }
@@ -44,10 +51,11 @@ export async function getProduct(id: string): Promise<Product> {
 }
 
 export async function getCategories(): Promise<string[]> {
-  const res = await fetch("https://fakestoreapi.com/products/categories");
+  const res = await fetch("https://dummyjson.com/products/categories");
   if (!res.ok) {
     throw new Error("failed to get categories: getCategories");
   }
-  const data: string[] = await res.json();
-  return data;
+
+  const data: Apicategory[] = await res.json();
+  return data.map((s) => s.slug);
 }

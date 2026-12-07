@@ -1,8 +1,9 @@
-import { products } from "@/data/products";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { Suspense } from "react";
 import SearchForm from "@/components/SearchForm";
+import ProductGridSkeleton from "@/components/ProductGridSkeleton";
+import { getProducts } from "@/lib/api/products";
 
 async function ProductsList({
   searchParams,
@@ -10,8 +11,7 @@ async function ProductsList({
   searchParams: Promise<{ q?: string }>;
 }) {
   const { q } = await searchParams;
-  const filtered = products.filter((p) => p.name.includes(q ?? ""));
-
+  const filtered = await getProducts(q);
   if (filtered.length === 0)
     return (
       <div className="flex flex-col items-center gap-4 rounded-lg border border-dashed px-6 py-16 text-center">
@@ -61,9 +61,7 @@ export default function ProductPage({
           <SearchForm />
         </Suspense>
       </div>
-      <Suspense
-        fallback={<p className="text-sm text-muted-foreground">...</p>}
-      >
+      <Suspense fallback={<ProductGridSkeleton />}>
         <ProductsList searchParams={searchParams} />
       </Suspense>
     </div>
