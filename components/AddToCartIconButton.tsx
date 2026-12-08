@@ -1,12 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { Check } from "lucide-react";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 
-export default function AddToCartIconButton({ product }: { product: Product }) {
+export default function AddToCartIconButton({
+  product,
+  size = "sm",
+  className,
+}: {
+  product: Product;
+  size?: ComponentProps<typeof Button>["size"];
+  className?: string;
+}) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
   const [nonce, setNonce] = useState(0);
@@ -20,8 +29,8 @@ export default function AddToCartIconButton({ product }: { product: Product }) {
   return (
     <Button
       variant="outline"
-      size="sm"
-      className="relative w-full"
+      size={size}
+      className={cn("relative w-full", className)}
       onClick={(e) => {
         e.preventDefault();
         addItem(product);

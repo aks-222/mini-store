@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
-import AddToCartButton from "@/components/AddToCartButton";
+import AddToCartIconButton from "@/components/AddToCartIconButton";
 import WishListButton from "@/components/WishListButton";
 import ProductDetailSkeleton from "@/components/ProductDetailSkeleton";
 import { categoryLabel } from "@/lib/categories";
@@ -84,7 +84,11 @@ async function ProductDetails({
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <AddToCartButton product={product} />
+            <AddToCartIconButton
+              product={product}
+              size="lg"
+              className="sm:w-auto"
+            />
             <WishListButton product={product} withLabel />
           </div>
 
