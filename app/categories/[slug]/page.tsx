@@ -1,15 +1,11 @@
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/api/products";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import { categoryLabel } from "@/lib/categories";
-
-export function generateStaticParams() {
-  const categories = [...new Set(products.map((p) => p.category))];
-  return categories.map((category) => ({ slug: category }));
-}
+import ProductGridSkeleton from "@/components/ProductGridSkeleton";
 
 async function CategoryDetails({
   params,
@@ -17,7 +13,8 @@ async function CategoryDetails({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const categoryProducts = products.filter((p) => p.category === slug);
+  const all = await getProducts();
+  const categoryProducts = all.filter((p) => p.category === slug);
   if (categoryProducts.length === 0) notFound();
 
   return (
@@ -60,7 +57,7 @@ export default function CategoryPage({
 }) {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 md:py-14">
-      <Suspense fallback={<p className="text-sm text-muted-foreground">...</p>}>
+      <Suspense fallback={<ProductGridSkeleton />}>
         <CategoryDetails params={params} />
       </Suspense>
     </div>
